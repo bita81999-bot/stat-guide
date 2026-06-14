@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>راهنمای جامع گرایش‌های آمار | دانشگاه اراک</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, system-ui;
+            background: linear-gradient(135deg, #f0f4f8 0%, #d9e2ec 100%);
+            padding: 20px;
+        }
+        .container { max-width: 1300px; margin: 0 auto; }
+        .header {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            padding: 40px 30px;
+            border-radius: 30px;
+            margin-bottom: 30px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        .header h1 { font-size: 32px; margin-bottom: 10px; }
+        .badge {
+            background: #ffd700;
+            color: #1e3c72;
+            padding: 5px 15px;
+            border-radius: 30px;
+            font-size: 14px;
+            font-weight: bold;
+            display: inline-block;
+            margin-top: 15px;
+        }
+        .section-title {
+            font-size: 26px;
+            color: #1e3c72;
+            margin: 30px 0 20px 0;
+            padding-right: 15px;
+            border-right: 5px solid #ffd700;
+        }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+        .card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.2s;
+        }
+        .card:hover { transform: translateY(-5px); }
+        .card-header {
+            background: #1e3c72;
+            color: white;
+            padding: 18px 20px;
+            font-size: 20px;
+            font-weight: bold;
+        }
+        .card-header.green { background: #2f855a; }
+        .card-header.orange { background: #c05621; }
+        .card-header.purple { background: #6b46c0; }
+        .card-header.teal { background: #319795; }
+        .card-header.bio { background: #c0392b; }
+        .card-body { padding: 20px; }
+        .card-body p {
+            font-weight: bold;
+            color: #2d3748;
+            margin-bottom: 12px;
+            border-bottom: 2px solid #e2e8f0;
+            padding-bottom: 5px;
+        }
+        .course-list { list-style: none; }
+        .course-list li {
+            background: #f7fafc;
+            margin: 8px 0;
+            padding: 8px 12px;
+            border-radius: 10px;
+            border-right: 3px solid #2b6cb0;
+            font-size: 14px;
+        }
+        .table-wrapper {
+            background: white;
+            border-radius: 20px;
+            padding: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            margin-bottom: 40px;
+        }
+        .collapsible {
+            background-color: #1e3c72;
+            color: white;
+            cursor: pointer;
+            padding: 18px;
+            width: 100%;
+            border: none;
+            text-align: right;
+            font-size: 18px;
+            font-weight: bold;
+            border-radius: 12px;
+            margin-bottom: 5px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .collapsible:after { content: '▼'; font-size: 14px; }
+        .active:after { content: '▲'; }
+        .course-content {
+            padding: 0 18px;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.2s ease-out;
+            background-color: #f8fafc;
+            border-radius: 12px;
+
+
+margin-bottom: 15px;
+        }
+        .course-content table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+        }
+        .course-content th, .course-content td {
+            padding: 10px;
+            text-align: right;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        .course-content th { background: #e2e8f0; color: #1e3c72; }
+        .phd-path {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 20px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        .phd-path h3 { font-size: 24px; margin-bottom: 15px; }
+        .phd-grid {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+            margin-top: 15px;
+        }
+        .phd-item {
+            background: rgba(255,255,255,0.2);
+            padding: 10px 20px;
+            border-radius: 40px;
+            font-weight: bold;
+        }
+        .footer {
+            text-align: center;
+            padding: 20px;
+            color: #4a5568;
+            font-size: 14px;
+            border-top: 1px solid #cbd5e0;
+            margin-top: 20px;
+        }
+        @media (max-width: 700px) {
+            .grid { grid-template-columns: 1fr; }
+            .header h1 { font-size: 24px; }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <h1>📊 راهنمای جامع گرایش‌های آمار</h1>
+        <p>از کارشناسی تا ارشد و دکترا | ویژه دانشجویان آمار دانشگاه اراک</p>
+        <div class="badge">📚 چارت کامل دروس کارشناسی آمار</div>
+    </div>
+
+    <div class="phd-path">
+        <h3>🎓 مسیر ادامه تحصیل از کارشناسی تا دکترا</h3>
+        <p>کارشناسی آمار ← ۶ گرایش ارشد ← ۲ گرایش دکترا</p>
+        <div class="phd-grid">
+            <div class="phd-item">📈 آمار ریاضی ← دکتری آمار</div>
+            <div class="phd-item">💰 بیم‌سنجی ← دکتری بیم‌سنجی</div>
+            <div class="phd-item">🧬 آمار زیستی (فقط ارشد)</div>
+            <div class="phd-item">🤖 علم داده (فقط ارشد)</div>
+            <div class="phd-item">📊 آمار اقتصادی (فقط ارشد)</div>
+            <div class="phd-item">👥 آمار اجتماعی (فقط ارشد)</div>
+        </div>
+    </div>
+
+    <h2 class="section-title">🎯 گرایش‌های ارشد آمار (۶ گرایش اصلی)</h2>
+    <div class="grid">
+        <div class="card"><div class="card-header">📐 آمار ریاضی</div><div class="card-body"><p>📚 دروس حیاتی کارشناسی:</p><ul class="course-list"><li>آنالیز ریاضی</li><li>احتمال ۱ و ۲</li><li>آمار ریاضی ۱ و ۲</li><li>فرایندهای تصادفی</li><li>پیوسته ۱ و ۲ + گسسته</li></ul><p style="margin-top:15px;">➕ دروس کمکی: روش‌های ناپارامتری، جبر خطی</p></div></div>
+        <div class="card"><div class="card-header green">🤖 علم داده</div><div class="card-body"><p>📚 دروس حیاتی کارشناسی:</p><ul class="course-list"><li>محاسبات آماری</li><li>رگرسیون ۱ و ۲</li><li>داده‌کاوی</li><li>برنامه‌سازی پیشرفته</li><li>جبر خطی + روش‌های عددی</li></ul><p style="margin-top:15px;">➕ دروس کمکی: احتمال ۱ و ۲، روش‌های نمونه‌گیری</p></div></div>
+        <div class="card"><div class="card-header orange">💰 بیم‌سنجی</div><div class="card-body"><p>📚 دروس حیاتی کارشناسی:</p><ul class="course-list"><li>احتمال ۱ و ۲</li><li>فرایندهای تصادفی</li><li>سری‌های زمانی</li><li>روش‌های عددی و شبیه‌سازی</li><li>آشنایی با قابلیت اعتماد</li></ul><p style="margin-top:15px;">➕ دروس کمکی: رگرسیون، کنترل کیفیت</p></div></div>
+        <div class="card"><div class="card-header purple">📈 آمار اقتصادی</div><div class="card-body"><p>📚 دروس حیاتی کارشناسی:</p><ul class="course-list"><li>سری‌های زمانی</li><li>رگرسیون ۱ و ۲</li><li>روش‌های نمونه‌گیری ۱ و ۲</li><li>مبانی اقتصاد</li><li>احتمال ۱ و ۲</li></ul><p style="margin-top:15px;">➕ دروس کمکی: آمار رسمی، آمار ریاضی</p></div></div>
+
+<div class="card"><div class="card-header teal">👥 آمار اجتماعی</div><div class="card-body"><p>📚 دروس حیاتی کارشناسی:</p><ul class="course-list"><li>روش‌های نمونه‌گیری ۱ و ۲</li><li>آشنایی با آمار رسمی</li><li>روش تحقیق و مشاوره آماری</li><li>رگرسیون ۱ و ۲</li><li>احتمال ۱ و ۲</li></ul><p style="margin-top:15px;">➕ دروس کمکی: آمار ریاضی</p></div></div>
+        <div class="card"><div class="card-header bio">🧬 آمار زیستی</div><div class="card-body"><p>📚 دروس حیاتی کارشناسی:</p><ul class="course-list"><li>رگرسیون ۱ و ۲</li><li>طرح آزمایش ۱ و ۲</li><li>روش‌های نمونه‌گیری ۱ و ۲</li><li>احتمال ۱ و ۲</li><li>آمار ریاضی ۱ و ۲</li></ul><p style="margin-top:15px;">➕ دروس کمکی: داده‌کاوی، قابلیت اعتماد، روش‌های ناپارامتری</p><p style="margin-top:10px; color:#c0392b;">🎓 مسیر دکترا: آمار ریاضی</p></div></div>
+    </div>
+
+    <h2 class="section-title">📚 چارت کامل دروس کارشناسی آمار</h2>
+    <div class="table-wrapper">
+        <button class="collapsible">📐 دروس پایه و ریاضیات</button><div class="course-content"><table><tr><th>نام درس</th><th>واحد</th></tr><tr><td>جبر خطی برای آمار</td><td>۳</td></tr><tr><td>آنالیز ریاضی</td><td>۴</td></tr><tr><td>روش‌های عددی و شبیه‌سازی</td><td>۳</td></tr><tr><td>مبانی اقتصاد</td><td>۲</td></tr></table></div>
+        <button class="collapsible">🎲 نظریه احتمال</button><div class="course-content"><table><tr><th>نام درس</th><th>واحد</th></tr><tr><td>احتمال ۱</td><td>۴</td></tr><tr><td>احتمال ۲</td><td>۴</td></tr><tr><td>فرایندهای تصادفی</td><td>۴</td></tr></table></div>
+        <button class="collapsible">📊 آمار استنباطی</button><div class="course-content"><table><tr><th>نام درس</th><th>واحد</th></tr><tr><td>آمار ریاضی ۱</td><td>۳</td></tr><tr><td>آمار ریاضی ۲</td><td>۳</td></tr><tr><td>روش‌های ناپارامتری</td><td>۳</td></tr><tr><td>پیوسته ۱</td><td>۳</td></tr><tr><td>پیوسته ۲</td><td>۳</td></tr><tr><td>گسسته</td><td>۴</td></tr></table></div>
+        <button class="collapsible">🔬 روش‌شناسی و کاربرد</button><div class="course-content"><table><tr><th>نام درس</th><th>واحد</th></tr><tr><td>روش‌های نمونه‌گیری ۱</td><td>۳</td></tr><tr><td>روش‌های نمونه‌گیری ۲</td><td>۳</td></tr><tr><td>رگرسیون ۱</td><td>۳</td></tr><tr><td>رگرسیون ۲</td><td>۳</td></tr><tr><td>طرح آزمایش ۱</td><td>۳</td></tr><tr><td>طرح آزمایش ۲</td><td>۳</td></tr><tr><td>سری‌های زمانی</td><td>۴</td></tr><tr><td>کنترل کیفیت</td><td>۳</td></tr><tr><td>آشنایی با آمار رسمی</td><td>۲</td></tr><tr><td>محاسبات آماری</td><td>۳</td></tr><tr><td>روش تحقیق و مشاوره آماری</td><td>۲</td></tr><tr><td>زبان تخصصی</td><td>۲</td></tr><tr><td>پروژه</td><td>۲</td></tr></table></div>
+        <button class="collapsible">⭐ دروس تخصصی اختیاری</button><div class="course-content"><table><tr><th>نام درس</th><th>واحد</th></tr><tr><td>برنامه‌سازی پیشرفته</td><td>۳</td></tr><tr><td>آشنایی با قابلیت اعتماد</td><td>۳</td></tr><tr><td>داده‌کاوی</td><td>۳</td></tr><tr><td>احتمال و آمار فازی</td><td>۳</td></tr></table></div>
+    </div>
+
+    <div class="footer">
+        <p>🔍 منبع: چارت کامل دروس کارشناسی آمار | گرایش‌های ارشد بر اساس دفترچه آزمون کارشناسی ارشد</p>
+        <p>💡 برای مشاهده دروس هر دسته، روی عنوان آن کلیک کنید.</p>
+    </div>
+</div>
+<script>
+    var coll = document.getElementsByClassName("collapsible");
+    for (var i = 0; i < coll.length; i++) {
+        coll[i].addEventListener("click", function() {
+            this.classList.toggle("active");
+            var content = this.nextElementSibling;
+            if (content.style.maxHeight) content.style.maxHeight = null;
+            else content.style.maxHeight = content.scrollHeight + "px";
+        });
+    }
+</script>
+</body>
+</html>
